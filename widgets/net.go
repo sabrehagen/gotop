@@ -10,7 +10,7 @@ import (
 	"github.com/VictoriaMetrics/metrics"
 	tui "github.com/gizak/termui/v3"
 	rw "github.com/mattn/go-runewidth"
-	psNet "github.com/shirou/gopsutil/v3/net"
+	psNet "github.com/shirou/gopsutil/v4/net"
 
 	ui "github.com/xxxserxxx/gotop/v4/termui"
 	"github.com/xxxserxxx/gotop/v4/utils"
@@ -194,7 +194,7 @@ func (net *NetWidget) update() {
 		}
 		if int(recentBytesSent) < 0 {
 			v := fmt.Sprintf("%d", recentBytesSent)
-			log.Printf(tr.Value("widget.net.err.negvalsent", v))
+			log.Printf("%s", tr.Value("widget.net.err.negvalsent", v))
 			// recover from error
 			recentBytesSent = 0
 		}
